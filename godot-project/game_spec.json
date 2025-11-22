@@ -1,0 +1,330 @@
+{
+  "game": {
+    "name": "Temple Escape Runner",
+    "type": "3D Endless Runner",
+    "description": "A 3D endless obstacle runner game where players escape from an ancient guardian inside a ruined jungle temple complex",
+    "version": "1.0.0",
+    "genre": "endless_runner",
+    "platform": "mobile_desktop"
+  },
+  "settings": {
+    "window": {
+      "width": 1080,
+      "height": 1920,
+      "fullscreen": false,
+      "resizable": true
+    },
+    "physics": {
+      "gravity": 9.8,
+      "player_speed": {
+        "initial": 10.0,
+        "max": 25.0,
+        "acceleration": 0.001
+      },
+      "jump": {
+        "height": 2.0,
+        "duration": 0.6
+      },
+      "slide": {
+        "duration": 0.8,
+        "height": 0.5
+      },
+      "lane_switch": {
+        "distance": 3.0,
+        "duration": 0.3
+      }
+    },
+    "difficulty": {
+      "speed_increase_rate": 0.001,
+      "obstacle_density_increase": 0.0005,
+      "curve_tightness_increase": 0.0002
+    }
+  },
+  "player": {
+    "character": {
+      "model": "res://assets/models/runner.glb",
+      "animations": {
+        "run": "run_animation",
+        "jump": "jump_animation",
+        "slide": "slide_animation",
+        "stumble": "stumble_animation",
+        "death": "death_animation"
+      },
+      "collision_shape": "capsule",
+      "health": 1
+    },
+    "controls": {
+      "swipe_threshold": 50,
+      "swipe_time_limit": 0.3,
+      "lanes": 3,
+      "lane_positions": [-3.0, 0.0, 3.0]
+    }
+  },
+  "environments": {
+    "biomes": [
+      {
+        "name": "jungle_ruins",
+        "description": "Overgrown temple ruins with vegetation",
+        "skybox": "res://assets/skyboxes/jungle_sky.hdr",
+        "ambient_color": "#4a7c59",
+        "fog_color": "#8fb996",
+        "fog_density": 0.02,
+        "music": "res://assets/music/jungle_ambient.ogg"
+      },
+      {
+        "name": "cliff_paths",
+        "description": "Narrow mountain paths with drops",
+        "skybox": "res://assets/skyboxes/mountain_sky.hdr",
+        "ambient_color": "#8b7d6b",
+        "fog_color": "#d4c4b0",
+        "fog_density": 0.03,
+        "music": "res://assets/music/mountain_ambient.ogg"
+      },
+      {
+        "name": "temple_corridors",
+        "description": "Dark interior temple passages",
+        "skybox": "res://assets/skyboxes/dark_sky.hdr",
+        "ambient_color": "#3d3d3d",
+        "fog_color": "#2a2a2a",
+        "fog_density": 0.05,
+        "music": "res://assets/music/temple_ambient.ogg"
+      },
+      {
+        "name": "lava_caverns",
+        "description": "Underground caves with lava flows",
+        "skybox": "res://assets/skyboxes/lava_sky.hdr",
+        "ambient_color": "#8b2500",
+        "fog_color": "#ff4500",
+        "fog_density": 0.04,
+        "music": "res://assets/music/lava_ambient.ogg"
+      },
+      {
+        "name": "ancient_staircases",
+        "description": "Spiraling stone stairs",
+        "skybox": "res://assets/skyboxes/ancient_sky.hdr",
+        "ambient_color": "#6b5b95",
+        "fog_color": "#9b8dc4",
+        "fog_density": 0.025,
+        "music": "res://assets/music/ancient_ambient.ogg"
+      },
+      {
+        "name": "rope_bridges",
+        "description": "Swinging rope bridges over chasms",
+        "skybox": "res://assets/skyboxes/canyon_sky.hdr",
+        "ambient_color": "#8b7355",
+        "fog_color": "#c4a57b",
+        "fog_density": 0.035,
+        "music": "res://assets/music/bridge_ambient.ogg"
+      }
+    ]
+  },
+  "obstacles": {
+    "types": [
+      {
+        "name": "rolling_boulder",
+        "scene": "res://scenes/obstacles/RollingBoulder.tscn",
+        "damage": 1,
+        "speed": 8.0,
+        "size": "large",
+        "biomes": ["jungle_ruins", "ancient_staircases"]
+      },
+      {
+        "name": "spike_floor",
+        "scene": "res://scenes/obstacles/SpikeFloor.tscn",
+        "damage": 1,
+        "trigger": "step_on",
+        "biomes": ["temple_corridors", "lava_caverns"]
+      },
+      {
+        "name": "swinging_axe",
+        "scene": "res://scenes/obstacles/SwingingAxe.tscn",
+        "damage": 1,
+        "rotation_speed": 2.0,
+        "biomes": ["jungle_ruins", "temple_corridors"]
+      },
+      {
+        "name": "crashing_pillar",
+        "scene": "res://scenes/obstacles/CrashingPillar.tscn",
+        "damage": 1,
+        "fall_delay": 1.0,
+        "biomes": ["ancient_staircases", "temple_corridors"]
+      },
+      {
+        "name": "broken_bridge",
+        "scene": "res://scenes/obstacles/BrokenBridge.tscn",
+        "damage": 1,
+        "gap_width": 4.0,
+        "biomes": ["cliff_paths", "rope_bridges"]
+      },
+      {
+        "name": "wall_gap",
+        "scene": "res://scenes/obstacles/WallGap.tscn",
+        "damage": 1,
+        "jump_required": true,
+        "biomes": ["temple_corridors", "ancient_staircases"]
+      },
+      {
+        "name": "collapsing_tile",
+        "scene": "res://scenes/obstacles/CollapsingTile.tscn",
+        "damage": 1,
+        "collapse_delay": 0.5,
+        "biomes": ["rope_bridges", "ancient_staircases"]
+      },
+      {
+        "name": "rotating_trap",
+        "scene": "res://scenes/obstacles/RotatingTrap.tscn",
+        "damage": 1,
+        "rotation_axes": ["x", "y", "z"],
+        "biomes": ["temple_corridors", "lava_caverns"]
+      },
+      {
+        "name": "fire_jet",
+        "scene": "res://scenes/obstacles/FireJet.tscn",
+        "damage": 1,
+        "activation_interval": 2.0,
+        "biomes": ["lava_caverns"]
+      },
+      {
+        "name": "falling_debris",
+        "scene": "res://scenes/obstacles/FallingDebris.tscn",
+        "damage": 1,
+        "spawn_height": 10.0,
+        "biomes": ["jungle_ruins", "ancient_staircases"]
+      }
+    ]
+  },
+  "collectibles": {
+    "coin": {
+      "value": 10,
+      "model": "res://assets/models/coin.glb",
+      "collection_sound": "res://assets/sounds/coin_collect.wav",
+      "spawn_pattern": "line_arc_cluster"
+    },
+    "gem": {
+      "value": 50,
+      "model": "res://assets/models/gem.glb",
+      "collection_sound": "res://assets/sounds/gem_collect.wav",
+      "rarity": "rare"
+    },
+    "relic_fragment": {
+      "value": 100,
+      "model": "res://assets/models/relic_fragment.glb",
+      "collection_sound": "res://assets/sounds/relic_collect.wav",
+      "rarity": "legendary",
+      "hidden": true
+    }
+  },
+  "power_ups": {
+    "magnet": {
+      "duration": 10.0,
+      "effect": "attract_coins",
+      "icon": "res://assets/icons/magnet.png",
+      "color": "#ff6b6b"
+    },
+    "shield": {
+      "duration": 8.0,
+      "effect": "block_one_hit",
+      "icon": "res://assets/icons/shield.png",
+      "color": "#4ecdc4"
+    },
+    "invincibility": {
+      "duration": 5.0,
+      "effect": "immune_to_all_damage",
+      "icon": "res://assets/icons/invincibility.png",
+      "color": "#ffd93d"
+    },
+    "speed_boost": {
+      "duration": 6.0,
+      "effect": "increase_speed_temporarily",
+      "icon": "res://assets/icons/speed.png",
+      "color": "#6bcf7f"
+    },
+    "coin_multiplier": {
+      "duration": 15.0,
+      "effect": "double_coin_value",
+      "icon": "res://assets/icons/multiplier.png",
+      "color": "#ff9ff3"
+    },
+    "slow_motion": {
+      "duration": 4.0,
+      "effect": "reduce_game_speed",
+      "icon": "res://assets/icons/slowmo.png",
+      "color": "#54a0ff"
+    },
+    "relic_vision": {
+      "duration": 12.0,
+      "effect": "highlight_hidden_relics",
+      "icon": "res://assets/icons/vision.png",
+      "color": "#a29bfe"
+    }
+  },
+  "enemy": {
+    "guardian": {
+      "name": "Stone Guardian",
+      "model": "res://assets/models/guardian.glb",
+      "animations": {
+        "chase": "chase_animation",
+        "attack": "attack_animation",
+        "roar": "roar_animation"
+      },
+      "initial_distance": 15.0,
+      "catch_distance": 1.0,
+      "speed_multiplier": 1.1,
+      "stumble_distance_penalty": 2.0,
+      "boost_distance_bonus": 3.0
+    }
+  },
+  "ui": {
+    "main_menu": {
+      "background": "animated_environment",
+      "buttons": ["play", "characters", "shop", "missions", "leaderboard", "settings"]
+    },
+    "hud": {
+      "elements": ["distance", "coins", "power_ups", "mission_progress"],
+      "position": "top_overlay"
+    },
+    "game_over": {
+      "show_stats": ["distance", "coins", "best_distance", "missions_completed"],
+      "actions": ["restart", "revive", "main_menu"]
+    }
+  },
+  "missions": {
+    "daily": [
+      {"type": "distance", "target": 500, "reward": 100},
+      {"type": "coins", "target": 200, "reward": 50},
+      {"type": "obstacles", "target": 50, "reward": 75}
+    ],
+    "weekly": [
+      {"type": "distance", "target": 5000, "reward": 500},
+      {"type": "relics", "target": 5, "reward": 300},
+      {"type": "perfect_runs", "target": 3, "reward": 200}
+    ],
+    "chapter": [
+      {"name": "Jungle Explorer", "requirements": ["distance_1000", "coins_500"]},
+      {"name": "Temple Master", "requirements": ["distance_5000", "relics_10"]},
+      {"name": "Legendary Runner", "requirements": ["distance_10000", "perfect_runs_10"]}
+    ]
+  },
+  "progression": {
+    "levels": {
+      "max_level": 50,
+      "xp_per_level": 1000,
+      "rewards": ["coins", "power_up_duration", "unlock_skins"]
+    },
+    "skins": [
+      {"name": "Default Runner", "unlock_level": 0, "cost": 0},
+      {"name": "Jungle Hunter", "unlock_level": 5, "cost": 500},
+      {"name": "Temple Guardian", "unlock_level": 10, "cost": 1000},
+      {"name": "Shadow Runner", "unlock_level": 20, "cost": 2500},
+      {"name": "Golden Champion", "unlock_level": 30, "cost": 5000},
+      {"name": "Crystal Spirit", "unlock_level": 40, "cost": 7500}
+    ]
+  },
+  "performance": {
+    "target_fps": 60,
+    "lod_distances": [20, 50, 100],
+    "max_obstacles": 50,
+    "particle_limit": 100,
+    "mobile_optimizations": true
+  }
+}
